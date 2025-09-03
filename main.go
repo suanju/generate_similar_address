@@ -61,7 +61,10 @@ func main() {
 		return
 	}
 
-	workers := runtime.NumCPU()
+	workers := cfg.Workers
+	if workers <= 0 {
+		workers = runtime.NumCPU()
+	}
 	fmt.Printf("启动 %d 个线程生成地址...\n", workers)
 
 	found := make(chan string)
@@ -71,7 +74,10 @@ func main() {
 	var wg sync.WaitGroup
 	var counter uint64
 
-	n := 4 // 尾号连续相同阈值
+	n := cfg.SuffixN
+	if n <= 0 {
+		n = 6
+	}
 
 	for i := 0; i < workers; i++ {
 		wg.Add(1)

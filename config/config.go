@@ -17,6 +17,8 @@ type AppConfig struct {
 	DBMaxIdleConns    int
 	DBMaxOpenConns    int
 	DBConnMaxLifetime time.Duration
+	Workers           int
+	SuffixN           int
 }
 
 // FromFlags 通过命令行参数解析配置
@@ -40,6 +42,10 @@ func FromFlags() *AppConfig {
 	maxIdle := flag.Int("db-max-idle", getEnvAsInt("DB_MAX_IDLE_CONNS", 5), "连接池最大空闲连接数")
 	maxOpen := flag.Int("db-max-open", getEnvAsInt("DB_MAX_OPEN_CONNS", 10), "连接池最大打开连接数")
 	maxLifeMin := flag.Int("db-conn-max-life-min", getEnvAsInt("DB_CONN_MAX_LIFETIME_MIN", 30), "单连接最大生命周期（分钟）")
+
+	// 生成参数
+	workers := flag.Int("workers", getEnvAsInt("WORKERS", 0), "并发线程数，默认=CPU 核心数")
+	suffixN := flag.Int("n", getEnvAsInt("SUFFIX_N", 6), "尾号连续相同阈值，默认 6")
 
 	flag.Parse()
 
@@ -69,6 +75,8 @@ func FromFlags() *AppConfig {
 		DBMaxIdleConns:    *maxIdle,
 		DBMaxOpenConns:    *maxOpen,
 		DBConnMaxLifetime: time.Duration(*maxLifeMin) * time.Minute,
+		Workers:           *workers,
+		SuffixN:           *suffixN,
 	}
 }
 
