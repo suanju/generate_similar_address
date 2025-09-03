@@ -65,7 +65,7 @@ func FromFlags() *AppConfig {
 			queryParts = append(queryParts, ep)
 		}
 		finalDSN = fmt.Sprintf("%s@tcp(%s:%d)/%s?%s", auth, *host, *port, *name, strings.Join(queryParts, "&"))
-		fmt.Println("finalDSN", finalDSN)
+		fmt.Println("当前连接数据库 finalDSN", finalDSN)
 	}
 
 	return &AppConfig{
